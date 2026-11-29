@@ -27,19 +27,14 @@ meta = pd.read_csv(META, dtype=str)
 run = meta['Run']  # Example: SRR1234567
 biosample = meta['BioSample']  # Example: SAMN12345678
 genotype = meta['genotype']    # Example: WT, KO, etc.
+files = ["cells_x_genes.mtx", "cells_x_genes.genes.names.txt", "cells_x_genes.barcodes.txt", "adata.h5ad"]
 
 
 # Set up a list of target files for the workflow.
 targets = [
-    OUTDIR + f"/{g}/{b}/{r}/{r}/counts_filtered/adata.h5ad"
-    for g, b, r in zip(genotype, biosample, run)
+    OUTDIR + f"/{g}/{b}/{r}/counts_unfiltered/{f}"
+    for g, b, r, f in zip(genotype, biosample, run, files)
 ]
-
-
-# Define the default rule to build all targets.
-rule all:
-    input:
-        targets
 
 
 # Include the rules for building the reference index and aligning to the index.
@@ -47,3 +42,6 @@ include: "rules/ref_index.smk"
 include: "rules/align_kb.smk"
 
 
+rule all:
+    input:
+        targets

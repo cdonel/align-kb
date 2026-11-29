@@ -6,10 +6,12 @@ rule align_kb:
         read1 = INDIR + "/{genotype}/{biosample}/{run}/{run}_2.fastq.gz",
         read2 = INDIR + "/{genotype}/{biosample}/{run}/{run}_3.fastq.gz"
     output:
-        directory(OUTDIR + "/{genotype}/{biosample}/{run}/{run}"),
-        OUTDIR + "/{genotype}/{biosample}/{run}/{run}/counts_filtered/adata.h5ad"
+        OUTDIR + "/{genotype}/{biosample}/{run}/counts_unfiltered/adata.h5ad",
+        OUTDIR + "/{genotype}/{biosample}/{run}/counts_unfiltered/cells_x_genes.mtx",
+        OUTDIR + "/{genotype}/{biosample}/{run}/counts_unfiltered/cells_x_genes.genes.names.txt",
+        OUTDIR + "/{genotype}/{biosample}/{run}/counts_unfiltered/cells_x_genes.barcodes.txt"
     params:
-        outdir = OUTDIR + "/{genotype}/{biosample}/{run}/{run}"
+        outdir = OUTDIR + "/{genotype}/{biosample}/{run}"
     conda:
         "../envs/align-kb.yaml"
     shell:
